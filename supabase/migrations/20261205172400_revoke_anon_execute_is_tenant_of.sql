@@ -1,10 +1,9 @@
 -- ============================================================================
--- NOT APPLIED. DO NOT RUN until Zakary approves.
--- Kept in supabase/pending-approval/ (not supabase/migrations/) on purpose so
--- no tool that applies the migrations folder can run it by accident.
--- After approval: run it in the Supabase SQL editor (or ask Bouncer to prepare
--- the apply step), then move this file into supabase/migrations/ with a
--- real timestamp.
+-- APPLIED 2026-12-05 at 12:24 PM America/Indianapolis, with Zakary's approval
+-- of PropertyHQ PR #61. Recorded in supabase_migrations.schema_migrations as
+-- version 20261205172400, name revoke_anon_execute_is_tenant_of.
+-- Moved here from supabase/pending-approval/ so the repo matches live history.
+-- Do not re-run. To undo, use the rollback line at the bottom.
 -- ============================================================================
 --
 -- Why: Supabase's security advisor flags public.is_tenant_of(uuid) because
