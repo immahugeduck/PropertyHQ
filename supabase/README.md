@@ -124,7 +124,8 @@ afterward. Both matching repositories publish fresh builds from `main`.
   - `public.is_tenant_of` is `SECURITY DEFINER` and callable by `anon` and
     `authenticated` through `/rest/v1/rpc/is_tenant_of`. It only answers
     "is the signed-in user this tenant?", but `EXECUTE` should be revoked from
-    `anon`.
+    `anon`. The fix is written but **not applied**, awaiting approval:
+    `supabase/pending-approval/20261205_revoke_anon_execute_is_tenant_of.sql`.
   - `public.set_updated_at` has no fixed `search_path`.
   - Leaked-password protection (HaveIBeenPwned check) is off in Auth settings.
 - **`public.todos`** is a leftover from the Supabase starter template and is
