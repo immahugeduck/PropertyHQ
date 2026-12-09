@@ -17,7 +17,11 @@ export async function GET() {
 
   const { data: properties, error } = await supabase
     .from("properties")
-    .select("id, name, address, city, state, zip_code, notes, owner:property_owners(first_name, last_name, company_name, phone)")
+    // Two foreign keys link properties to property_owners (owner_id, and owner_id + user_id), so
+    // the embed has to name one or PostgREST rejects it as ambiguous (PGRST201).
+    .select(
+      "id, name, address, city, state, zip_code, notes, owner:property_owners!properties_owner_id_fkey(first_name, last_name, company_name, phone)",
+    )
     .eq("user_id", user.id)
     .order("name", { ascending: true })
   if (error) {
