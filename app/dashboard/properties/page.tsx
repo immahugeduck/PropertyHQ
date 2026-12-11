@@ -3,7 +3,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Plus, Building2, MapPin, Bed, Bath, DollarSign } from "lucide-react"
+import { Plus, Building2, MapPin, Bed, Bath, DollarSign, Download } from "lucide-react"
 
 function formatCurrency(amount: number) {
   return new Intl.NumberFormat("en-US", {
@@ -48,12 +48,23 @@ export default async function PropertiesPage() {
             Manage your property portfolio
           </p>
         </div>
-        <Button asChild>
-          <Link href="/dashboard/properties/new">
-            <Plus className="mr-2 h-4 w-4" />
-            Add Property
-          </Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          {properties && properties.length > 0 && (
+            <Button asChild variant="outline">
+              {/* A CSV for Vellum's Properties → "Add several": addresses, owners and tenants. */}
+              <a href="/api/properties/export" download>
+                <Download className="mr-2 h-4 w-4" />
+                Export for Vellum
+              </a>
+            </Button>
+          )}
+          <Button asChild>
+            <Link href="/dashboard/properties/new">
+              <Plus className="mr-2 h-4 w-4" />
+              Add Property
+            </Link>
+          </Button>
+        </div>
       </div>
 
       {!properties || properties.length === 0 ? (
